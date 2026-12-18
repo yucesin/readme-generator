@@ -12,6 +12,11 @@ def detect_project_language(project_path):
         'C#': ['.sln'],
         'Ruby': ['Gemfile'],
         'PHP': ['composer.json'],
+        'Swift': ['Package.swift'],
+        'Kotlin': ['build.gradle.kts'],
+        'Dart': ['pubspec.yaml'],
+        'C++': ['CMakeLists.txt'],
+        'Elixir': ['mix.exs'],
     }
     for lang, files in indicators.items():
         for file in files:
@@ -48,6 +53,11 @@ def get_installation_command(lang):
         'C#': 'dotnet restore',
         'Ruby': 'bundle install',
         'PHP': 'composer install',
+        'Swift': 'swift build',
+        'Kotlin': 'gradle build',
+        'Dart': 'dart pub get',
+        'C++': 'cmake . && make',
+        'Elixir': 'mix deps.get',
     }.get(lang, 'kurulum komutu yok')
 
 def get_run_command(lang):
@@ -61,6 +71,11 @@ def get_run_command(lang):
         'C#': 'dotnet run',
         'Ruby': 'ruby main.rb',
         'PHP': 'php index.php',
+        'Swift': 'swift run',
+        'Kotlin': 'gradle run',
+        'Dart': 'dart run',
+        'C++': './main',
+        'Elixir': 'mix run',
     }.get(lang, 'calistirma komutu yok')
 
 
