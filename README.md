@@ -1,68 +1,48 @@
 # README Generator
 
-Proje klasörünü tarayıp otomatik README.md oluşturan Python CLI aracı.
+Proje klasorunu tarayip otomatik README.md olusturan Python CLI araci.
 
-## 🚀 Özellikler
+## Ozellikler
 
-- Proje dilini otomatik algılar (Python, JavaScript, TypeScript, Rust, Go, Java, C#, Ruby, PHP)
-- Kütüphanelere ve dosya isimlerine bakarak **otomatik özellik çıkarımı** yapar
-- Dosya yapısını ağaç şeklinde gösterir
-- Kurulum ve çalıştırma komutlarını dile göre ekler
-- Jinja2 şablon motoru ile dinamik içerik üretir
+- Proje dilini otomatik algilar (Python, JavaScript, TypeScript, Rust, Go, Java, C#, Ruby, PHP)
+- Kutuphanelere ve dosya isimlerine bakarak **otomatik ozellik cikarimi** yapar
+- Dosya yapisini agac seklinde gosterir
+- Kurulum ve calistirma komutlarini dile gore ekler
+- Jinja2 sablon motoru ile dinamik icerik uretir
 
-## 📦 Kurulum
+## Kurulum
 
 ```bash
 pip install -e .
+```
 
+## Kullanim
 
-## 🎯 Kullanım
-
-Herhangi bir proje klasörüne gidin:
+Herhangi bir proje klasorune gidin, ardindan README olusturun:
 
 ```bash
 cd benim-projem
-
-Ardından README oluşturun:
 python -m readme_generator.cli
+```
 
-Veya kısayol komutu (kurulum sonrası):
+Kurulum sonrasi kisayol komutu da kullanabilirsiniz:
+
+```bash
 readme-gen
+```
 
-Program klasördeki dosyaları tarar ve otomatik olarak README.md dosyası oluşturur.
+Program klasordeki dosyalari tarar ve otomatik olarak README.md dosyasi olusturur.
 
-## Örnek
-mkdir yeni-proje
-cd yeni-proje
-echo "flask==3.0.0" > requirements.txt
-mkdir src
-touch src/main.py
+## Gelistirme
 
-python -m readme_generator.cli
-# → README.md oluşturuldu!
-
-Oluşan README:
-# yeni-proje
-
-## Özellikler
-- Web API (Flask)
-- Ana Uygulama
-
-## Kurulum
-    pip install -r requirements.txt
-
-## Kullanım
-    python main.py
-
-##Geliştirme
-# Bağımlılıkları kur
+```bash
+# Bagimliliklari kur
 pip install click jinja2
 
-# Test et
-python -m readme_generator.cli
-
-# Paket oluştur
+# Paket olustur
 python setup.py sdist bdist_wheel
+```
 
-##Lisans
+## Lisans
+
 MIT
