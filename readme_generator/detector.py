@@ -183,3 +183,31 @@ def get_badges(lang, version='0.1.0'):
     badges.append("![License](https://img.shields.io/badge/License-MIT-green)")
     badges.append("![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Mac-lightgray)")
     return " ".join(badges)
+
+
+# ========== GIT ENTEGRASYONU ==========
+
+import re
+
+def get_git_info(project_path):
+    try:
+        import subprocess
+        result = subprocess.run(
+            ['git', 'config', '--get', 'remote.origin.url'],
+            capture_output=True, text=True, cwd=project_path
+        )
+        if result.returncode == 0 and result.stdout.strip():
+            url = result.stdout.strip()
+            # Kullanici adi ve repo adini cikar
+            match = re.search(r'github\.com[:/]([^/]+)/([^/.]+)', url)
+            if match:
+                username = match.group(1)
+                repo = match.group(2)
+                return {
+                    'url': url.replace('.git', ''),
+                    'username': username,
+                    'repo': repo
+                }
+    except Exception:
+        pass
+    return None
