@@ -154,3 +154,32 @@ def detect_features(project_path, lang):
                 if pattern in name_lower:
                     features.add(feature)
     return sorted(list(features))
+
+
+# ========== BADGE SISTEMI ==========
+
+BADGE_COLORS = {
+    'Python': 'blue',
+    'JavaScript': 'yellow',
+    'TypeScript': 'blue',
+    'Rust': 'orange',
+    'Go': 'cyan',
+    'Java': 'red',
+    'C#': 'purple',
+    'Ruby': 'red',
+    'PHP': 'indigo',
+    'Swift': 'orange',
+    'Kotlin': 'purple',
+    'Dart': 'cyan',
+    'C++': 'blue',
+    'Elixir': 'purple',
+    'Unknown': 'gray',
+}
+
+def get_badges(lang, version='0.1.0'):
+    color = BADGE_COLORS.get(lang, 'gray')
+    badges = []
+    badges.append(f"![Python](https://img.shields.io/badge/{lang}-{version}-{color})")
+    badges.append("![License](https://img.shields.io/badge/License-MIT-green)")
+    badges.append("![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Mac-lightgray)")
+    return " ".join(badges)
