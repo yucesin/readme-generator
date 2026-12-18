@@ -3,9 +3,14 @@
 {{ project_name }} otomatik olusturulmus README.
 
 ## Ozellikler
-- Ozellik 1
-- Ozellik 2
-- Ozellik 3
+
+{% if features %}
+{% for feature in features %}
+- {{ feature }}
+{% endfor %}
+{% else %}
+- Ozellikler otomatik tespit edilemedi
+{% endif %}
 
 ## Kurulum
 

@@ -62,3 +62,80 @@ def get_run_command(lang):
         'Ruby': 'ruby main.rb',
         'PHP': 'php index.php',
     }.get(lang, 'calistirma komutu yok')
+
+
+# ========== OTOMATIK OZELLIK CIKARMA ==========
+
+LIBRARY_FEATURES = {
+    'flask': 'Web API (Flask)',
+    'django': 'Web Framework (Django)',
+    'fastapi': 'Asenkron API (FastAPI)',
+    'sqlalchemy': 'Veritabani Yonetimi (SQLAlchemy)',
+    'requests': 'HTTP Istekleri',
+    'pytest': 'Birim Testleri (pytest)',
+    'numpy': 'Sayisal Hesaplama (NumPy)',
+    'pandas': 'Veri Analizi (Pandas)',
+    'matplotlib': 'Veri Gorsellestirme (Matplotlib)',
+    'tensorflow': 'Makine Ogrenmesi (TensorFlow)',
+    'torch': 'Derin Ogrenme (PyTorch)',
+    'scikit-learn': 'Makine Ogrenmesi (scikit-learn)',
+    'celery': 'Gorev Kuyrugu (Celery)',
+    'redis': 'Oncellekleme (Redis)',
+    'boto3': 'AWS Entegrasyonu',
+    'docker': 'Konteynerlestirme (Docker)',
+    'express': 'Web API (Express.js)',
+    'react': 'Frontend Framework (React)',
+    'vue': 'Frontend Framework (Vue.js)',
+    'angular': 'Frontend Framework (Angular)',
+    'next': 'Full-stack Framework (Next.js)',
+    'mongoose': 'MongoDB ODM (Mongoose)',
+    'jest': 'Birim Testleri (Jest)',
+    'webpack': 'Modul Paketleme (Webpack)',
+    'tailwindcss': 'CSS Framework (Tailwind)',
+    'bootstrap': 'CSS Framework (Bootstrap)',
+    'axios': 'HTTP Istemcisi (Axios)',
+    'lodash': 'Yardimci Fonksiyonlar (Lodash)',
+    'moment': 'Tarih Islemleri (Moment.js)',
+}
+
+FILE_FEATURES = {
+    'test_': 'Birim Testleri',
+    'tests': 'Test Dosyalari',
+    'models': 'Veri Modelleri',
+    'routes': 'API Endpoint\'leri',
+    'controllers': 'Kontrol Katmani',
+    'views': 'Gorunum Katmani',
+    'utils': 'Yardimci Fonksiyonlar',
+    'config': 'Yapilandirma Dosyalari',
+    'auth': 'Kimlik Dogrulama',
+    'middleware': 'Ara Katman (Middleware)',
+    'services': 'Servis Katmani',
+    'database': 'Veritabani Islemleri',
+    'api': 'API Katmani',
+    'cli': 'Komut Satiri Arayuzu',
+    'main': 'Ana Uygulama',
+}
+
+def detect_features(project_path, lang):
+    path = Path(project_path)
+    features = set()
+    requirements_files = {
+        'Python': ['requirements.txt'],
+        'JavaScript': ['package.json'],
+        'TypeScript': ['package.json'],
+    }
+    req_files = requirements_files.get(lang, [])
+    for req_file in req_files:
+        req_path = path / req_file
+        if req_path.exists():
+            content = req_path.read_text(encoding='utf-8').lower()
+            for lib, feature in LIBRARY_FEATURES.items():
+                if lib in content:
+                    features.add(feature)
+    for item in path.rglob('*'):
+        if item.is_file():
+            name_lower = item.name.lower()
+            for pattern, feature in FILE_FEATURES.items():
+                if pattern in name_lower:
+                    features.add(feature)
+    return sorted(list(features))
