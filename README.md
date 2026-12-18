@@ -1,47 +1,50 @@
-# README Generator
 
-Proje klasorunu tarayip otomatik README.md olusturan Python CLI araci.
+![Python](https://img.shields.io/badge/Python-0.1.0-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20Mac-lightgray)
+
+
+# 
+
+ otomatik olusturulmus README.
 
 ## Ozellikler
 
-- Proje dilini otomatik algilar (Python, JavaScript, TypeScript, Rust, Go, Java, C#, Ruby, PHP)
-- Kutuphanelere ve dosya isimlerine bakarak **otomatik ozellik cikarimi** yapar
-- Dosya yapisini agac seklinde gosterir
-- Kurulum ve calistirma komutlarini dile gore ekler
-- Jinja2 sablon motoru ile dinamik icerik uretir
+
+
+- Ana Uygulama
+
+- Komut Satiri Arayuzu
+
+- Yapilandirma Dosyalari
+
+
 
 ## Kurulum
 
-```bash
-pip install -e .
-```
+    pip install -r requirements.txt
 
 ## Kullanim
 
-Herhangi bir proje klasorune gidin, ardindan README olusturun:
+    python main.py
 
-```bash
-cd benim-projem
-python -m readme_generator.cli
-```
+## Proje Yapisi
 
-Kurulum sonrasi kisayol komutu da kullanabilirsiniz:
+    
+|- README.md
+|- readme_generator
+|   |- __init__.py
+|   |- cli.py
+|   |- detector.py
+|   - generator.py
+|- requirements.txt
+|- setup.py
+|- templates
+|   |- README.md.j2
+|   - setup_files.py
+- write_readme.py
 
-```bash
-readme-gen
-```
+## Teknolojiler
 
-Program klasordeki dosyalari tarar ve otomatik olarak README.md dosyasi olusturur.
-
-## Gelistirme
-
-```bash
-# Bagimliliklari kur
-pip install click jinja2
-
-# Paket olustur
-python setup.py sdist bdist_wheel
-```
+- Dil: Python
 
 ## Lisans
 
