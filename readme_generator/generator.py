@@ -8,7 +8,7 @@ from .detector import (
 def generate_readme(project_path, output_file='README.md'):
     path = Path(project_path)
     language = detect_project_language(project_path)
-    template_dir = Path(__file__).parent.parent / 'templates'
+    template_dir = Path(__file__).parent / 'templates'
     env = Environment(loader=FileSystemLoader(str(template_dir)))
     template = env.get_template('README.md.j2')
     features = detect_features(project_path, language)
