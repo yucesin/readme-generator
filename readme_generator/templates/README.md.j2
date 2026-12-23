@@ -4,8 +4,17 @@
 {% endif %}
 # {{ project_name }}
 
+{% if interactive and interactive.description %}
+{{ interactive.description }}
+
+{% else %}
 {{ project_name }} otomatik olusturulmus README.
 
+{% endif %}
+{% if interactive and interactive.author %}
+**Yazar:** {{ interactive.author }}{% if interactive.email %} <{{ interactive.email }}>{% endif %}
+
+{% endif %}
 {% if git_info %}
 - **GitHub:** [{{ git_info.username }}/{{ git_info.repo }}]({{ git_info.url }})
 - **Yazar:** {{ git_info.username }}
@@ -23,15 +32,21 @@
 
 ## Kurulum
 
-    {{ install_cmd }}
+```bash
+{{ install_cmd }}
+```
 
 ## Kullanim
 
-    {{ run_cmd }}
+```bash
+{{ run_cmd }}
+```
 
 ## Proje Yapisi
 
-    {{ file_tree }}
+```
+{{ file_tree }}
+```
 
 ## Teknolojiler
 
@@ -39,4 +54,8 @@
 
 ## Lisans
 
+{% if interactive and interactive.license %}
+{{ interactive.license }}
+{% else %}
 MIT
+{% endif %}
