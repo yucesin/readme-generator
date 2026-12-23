@@ -6,7 +6,7 @@ long_desc = (this_dir / "README.md").read_text(encoding="utf-8")
 
 setup(
     name="yucesin-readme-gen",
-    version="0.2.0",
+    version="0.3.0",
     author="yucesin",
     author_email="turkkusu3101@gmail.com",
     description="Proje klasorunu tarayip otomatik README.md olusturan Python CLI araci",
