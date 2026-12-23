@@ -7,7 +7,7 @@ from .generator import generate_readme
 @click.option('--version', '-v', is_flag=True, help='Surum bilgisini gosterir')
 def main(interactive, output, version):
     if version:
-        click.echo('yucesin-readme-gen 0.1.0')
+        click.echo('yucesin-readme-gen 0.2.0')
         return
     
     if interactive:

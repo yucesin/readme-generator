@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0] - 2026-12-23
+
+### Eklenenler
+- Interaktif mod (--interactive): kullanicidan aciklama, yazar, lisans, ek ozellikler ister
+- --version parametresi (surum bilgisi gosterir)
+- --output parametresi (cikti dosyasini secme)
+- Jinja2 sablonu interaktif verileri destekleyecek sekilde guncellendi
+
 ## [0.1.0] - 2026-12-22
 
 ### Eklenenler
